@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "site-bundle.zip"
+      - "index.html"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -32,6 +33,7 @@ jobs:
           mkdir -p site
           unzip -q site-bundle.zip -d extracted
           cp -R extracted/site_publicacao/. site/
+          cp index.html site/index.html
 
       - name: Enviar arquivos para publicação
         uses: actions/upload-pages-artifact@v3
