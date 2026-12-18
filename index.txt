@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#315efb">
+<meta name="description" content="Painel operacional de rotas, filiais, cidades e contatos.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Rotas & Códigos">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Dashboard de Rotas e Códigos</title>
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--ink:#172033;--muted:#778196;--line:#e8edf4;--blue:#315efb;--blue-soft:#edf2ff;--teal:#0f9f8f;--shadow:0 10px 32px rgba(29,48,84,.06);--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:1440px;margin:auto;padding:28px 30px 48px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#416bff,#284bd1);display:grid;place-items:center;color:white;font-weight:800;font-size:18px;box-shadow:0 7px 18px #315efb35}
+.brand h1{font-size:20px;letter-spacing:-.04em;margin:0;font-weight:750}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.header-actions{display:flex;gap:9px}.btn{border:1px solid var(--line);background:white;color:#34415a;border-radius:11px;padding:10px 14px;font-weight:650;font-size:12px;transition:.2s}.btn:hover{border-color:#b9c8ff;transform:translateY(-1px)}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.intro{display:flex;justify-content:space-between;align-items:end;margin:12px 0 20px;gap:20px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--blue);font-weight:800}.intro h2{font-size:28px;letter-spacing:-.045em;margin:5px 0 4px}.intro p{color:var(--muted);margin:0;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}.stat:after{content:"";position:absolute;right:-18px;top:-26px;width:86px;height:86px;border-radius:50%;background:var(--blue-soft)}.stat-label{font-size:11px;color:var(--muted);font-weight:650}.stat-value{font-size:29px;font-weight:780;letter-spacing:-.05em;margin-top:7px;position:relative;z-index:1}.stat-foot{font-size:11px;color:#9aa3b3;margin-top:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.route-panel{padding:20px;margin-bottom:16px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:16px}.panel-title{font-size:14px;font-weight:750;margin:0}.panel-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.route-tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;color:#667188;border-radius:10px;padding:9px 14px;font-size:12px;font-weight:700;transition:.2s}.tab:hover{border-color:#c5d0e7}.tab.active{background:var(--blue-soft);border-color:#d8e1ff;color:var(--blue)}
+.filters{display:grid;grid-template-columns:minmax(220px,1fr) 190px 160px;gap:10px;margin:18px 0 14px}.field{position:relative}.field input,.field select{width:100%;height:42px;border:1px solid var(--line);border-radius:11px;background:#fbfcfe;color:var(--ink);padding:0 13px;outline:none}.field input:focus,.field select:focus{border-color:#9bb0ff;box-shadow:0 0 0 3px #315efb12}.search-icon{position:absolute;right:13px;top:10px;color:#a2aaba}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{width:100%;border-collapse:collapse;min-width:820px}thead{background:#f8faff}th{text-align:left;padding:12px 14px;color:#8590a4;font-size:10px;text-transform:uppercase;letter-spacing:.09em;font-weight:800;white-space:nowrap}td{padding:13px 14px;border-top:1px solid #eff2f6;font-size:12px;color:#34415a;vertical-align:middle}tbody tr{transition:background .18s}tbody tr:hover{background:#f9fbff}.city{font-weight:750;color:#1c2940}.code{display:inline-flex;background:#f1f4f9;border-radius:7px;padding:4px 8px;font-weight:750;color:#3d4c66;font-variant-numeric:tabular-nums}.manager{font-weight:650}.muted{color:#a0a9b7}.copy{border:0;background:transparent;color:var(--blue);font-size:11px;font-weight:750;padding:5px}.copy:hover{text-decoration:underline}.empty{text-align:center;padding:30px;color:var(--muted)}
+.lower{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-top:16px}.special-panel,.notes-panel{padding:20px}.special-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.special-card{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fcfdff}.special-group{font-size:9px;color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:.1em}.special-name{font-weight:750;margin:6px 0 3px}.special-code{font-size:20px;font-weight:800;letter-spacing:-.04em}.special-detail{font-size:11px;color:var(--muted);margin-top:3px}
+.note{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;color:#667188}.note:last-child{border:0}.dot{width:7px;height:7px;border-radius:50%;background:var(--teal);margin-top:6px;flex:none}.footer{display:flex;justify-content:space-between;color:#9aa3b3;font-size:10px;margin-top:20px;padding:0 3px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,15px);background:#172033;color:#fff;border-radius:10px;padding:10px 15px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:9}.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(12px);animation:rise .55s ease forwards}.reveal:nth-child(2){animation-delay:.06s}.reveal:nth-child(3){animation-delay:.12s}@keyframes rise{to{opacity:1;transform:translateY(0)}}
+
+.map-panel{padding:20px;margin-bottom:18px}.map-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}.map-head h3{font-size:16px;margin:4px 0}.map-legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}.legend-item{display:flex;align-items:center;gap:6px;color:#68758c;font-size:10px;font-weight:700}.legend-dot{width:9px;height:9px;border-radius:50%}.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:12px}#routeMap{height:510px;min-height:380px;border-radius:14px;overflow:hidden;background:#e9eef5;border:1px solid var(--line);z-index:1}.map-side{border:1px solid var(--line);border-radius:14px;padding:17px;background:#fbfcff;display:flex;flex-direction:column;min-height:380px}.side-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.side-kicker{font-size:9px;letter-spacing:.12em;font-weight:800;color:#8793a8}.side-top h3{font-size:20px;letter-spacing:-.04em;margin:6px 0 0}.place-count{background:#edf2ff;color:var(--blue);font-weight:800;font-size:11px;padding:5px 8px;border-radius:8px}.place-details{margin-top:15px;overflow:auto;max-height:370px}.place-details>p{color:#8490a4;font-size:12px;line-height:1.65}.unit-card{border:1px solid var(--line);background:white;border-radius:11px;padding:11px;margin-bottom:8px}.unit-route{font-size:9px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:7px}.unit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.unit-field small{display:block;color:#9aa4b5;font-size:9px;text-transform:uppercase;letter-spacing:.06em}.unit-field strong{display:block;font-size:12px;color:#34415a;margin-top:2px;overflow-wrap:anywhere}.unit-card .copy{padding:3px 5px}.side-btn{margin-top:auto;width:100%}.map-foot{display:flex;justify-content:space-between;gap:10px;color:#98a2b2;font-size:10px;margin-top:11px}.leaflet-container{font:inherit}.leaflet-popup-content-wrapper{border-radius:12px;box-shadow:0 8px 30px #1b2d4b20}.leaflet-popup-content{margin:12px 14px;font-size:12px}.map-pin{width:17px;height:17px;border:3px solid #fff;border-radius:50%;box-shadow:0 2px 9px #18294c55}.leaflet-control-zoom a{color:#26344d!important}.map-cluster-label{font-size:10px;font-weight:800;color:#fff;text-align:center;line-height:28px}
+
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.map-layout{grid-template-columns:1fr}.map-side{min-height:240px}.place-details{max-height:220px}#routeMap{height:440px}}
+@media(max-width:600px){.header-actions{flex-wrap:wrap;justify-content:flex-end}.header-actions .btn{padding:9px 10px}.app{padding:18px 13px 30px}.header{align-items:flex-start}.header-actions .btn:not(.primary){display:none}.brand h1{font-size:17px}.intro{display:block}.intro h2{font-size:24px}.stats{gap:9px}.stat{padding:14px}.stat-value{font-size:25px}.filters{grid-template-columns:1fr 1fr}.filters .field:first-child{grid-column:span 2}.route-panel,.special-panel,.notes-panel,.map-panel{padding:14px}.map-head{display:block}.map-legend{justify-content:flex-start;margin-top:12px}.map-foot{display:block}.map-foot span{display:block;margin-top:4px}.panel-head{align-items:flex-start}.special-grid{grid-template-columns:1fr}.footer{display:block}.footer span{display:block;margin-top:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{body{background:white}.app{max-width:none;padding:0}.header-actions,.filters,.route-tabs,.copy{display:none!important}.panel,.stat{box-shadow:none;break-inside:avoid}.table-wrap{overflow:visible}table{min-width:0}td,th{padding:7px}.lower{grid-template-columns:1fr 1fr}}
+</style></head>
+<body><div class="app">
+<header class="header reveal"><div class="brand"><div class="logo">R</div><div><h1>Rotas & Códigos</h1><p>Painel operacional · Pará</p></div></div><div class="header-actions"><button class="btn primary" id="installApp" hidden>Instalar app</button><button class="btn" id="exportBtn">Exportar CSV</button><button class="btn primary" onclick="window.print()">Imprimir painel</button></div></header>
+<section class="intro reveal"><div><div class="eyebrow">Visão geral</div><h2>Central de rotas e filiais</h2><p>Consulte cidades, códigos, filiais, responsáveis e contatos em um só lugar.</p></div></section>
+<section class="panel map-panel reveal">
+ <div class="map-head"><div><div class="eyebrow">Visão geográfica</div><h3 class="panel-title">Mapa de atendimento</h3><div class="panel-sub">Explore as localidades e selecione um marcador para consultar as unidades.</div></div><div class="map-legend" id="mapLegend"></div></div>
+ <div class="map-layout"><div id="routeMap" aria-label="Mapa interativo das cidades atendidas"></div><aside class="map-side"><div class="side-top"><div><div class="side-kicker">LOCALIDADE SELECIONADA</div><h3 id="placeTitle">Selecione uma cidade</h3></div><span class="place-count" id="placeCount">—</span></div><div id="placeDetails" class="place-details"><p>Clique em um marcador no mapa para visualizar os dados da cidade, filiais, códigos, responsáveis e contatos.</p></div><button class="btn primary side-btn" id="zoomAll">Ver todas as localidades</button></aside></div>
+ <div class="map-foot"><span>● Pontos posicionados aproximadamente no centro das localidades, não nos endereços das filiais.</span><span>Mapa © OpenStreetMap</span></div>
+</section>
+
+<section class="stats reveal" id="stats"></section>
+<section class="panel route-panel reveal">
+ <div class="panel-head"><div><h3 class="panel-title">Unidades por rota</h3><div class="panel-sub">Selecione uma rota para filtrar os registros</div></div><div class="panel-sub" id="resultCount"></div></div>
+ <div class="route-tabs" id="routeTabs"></div>
+ <div class="filters">
+  <div class="field"><input id="search" type="search" placeholder="Buscar cidade, gerente, código, endereço ou contato..."><span class="search-icon">⌕</span></div>
+  <div class="field"><select id="managerFilter"><option value="">Todos os gerentes</option></select></div>
+  <div class="field"><select id="sort"><option value="city">Ordenar: cidade</option><option value="code">Ordenar: código</option><option value="branch">Ordenar: filial</option><option value="manager">Ordenar: gerente</option></select></div>
+ </div>
+ <div class="table-wrap"><table><thead><tr><th>Cidade</th><th>Filial</th><th>Código</th><th>Gerente</th><th>Contato</th><th>Endereço / referência</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="lower">
+ <div class="panel special-panel reveal"><div class="panel-head"><div><h3 class="panel-title">Códigos e referências operacionais</h3><div class="panel-sub">Informações complementares preservadas da planilha</div></div></div><div class="special-grid" id="specials"></div></div>
+ <div class="panel notes-panel reveal"><div class="panel-head"><div><h3 class="panel-title">Observações da base</h3><div class="panel-sub">Pontos para conferência</div></div></div>
+  <div class="note"><span class="dot"></span><span>Os campos sem informação na planilha aparecem como “—”, sem preenchimento presumido.</span></div>
+  <div class="note"><span class="dot"></span><span>O prazo de entrega aparece apenas como título, sem prazo preenchido na planilha original.</span></div>
+  <div class="note"><span class="dot"></span><span>O registro “Lucas” aparece adicionalmente na linha da filial 231 de Itaituba.</span></div>
+  <div class="note"><span class="dot"></span><span>Jaciara e ADM de Bens foram mantidos como referências adicionais, sem atribuição de rota não informada.</span></div>
+ </div>
+</section>
+<footer class="footer"><span>Dashboard criado a partir da planilha TABELA ROTAS-CÓDIGOS.xlsx</span><span>Dados organizados para consulta · arquivo local</span></footer>
+</div><div class="toast" id="toast"></div>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const DATA = {"records": [{"route": "Tucuruí", "city": "Anapu", "branch": "273", "code": "13", "manager": "Danilo", "contact": "9399189-1903", "address": "", "note": "", "lat": -3.47, "lng": -51.2}, {"route": "Tucuruí", "city": "Altamira", "branch": "264", "code": "7", "manager": "Douglas", "contact": "9399147-2774", "address": "Sete de Setembro", "note": "", "lat": -3.2, "lng": -52.21}, {"route": "Tucuruí", "city": "Tucuruí", "branch": "274", "code": "15", "manager": "Marcio", "contact": "6699204-7191", "address": "", "note": "", "lat": -3.76, "lng": -49.67}, {"route": "Tucuruí", "city": "Novo Repartimento", "branch": "319", "code": "21", "manager": "Luciomauro", "contact": "9399119-9740", "address": "", "note": "", "lat": -4.25, "lng": -49.95}, {"route": "Tucuruí", "city": "Pacajá", "branch": "349", "code": "767", "manager": "Guilherme", "contact": "9399100-7052", "address": "", "note": "", "lat": -3.84, "lng": -50.64}, {"route": "Tucuruí", "city": "Medicilândia", "branch": "277", "code": "12", "manager": "Batista", "contact": "9399223-4856", "address": "", "note": "", "lat": -3.16, "lng": -53.18}, {"route": "Tucuruí", "city": "Uruará", "branch": "275", "code": "17", "manager": "Thiago", "contact": "9399219-0716", "address": "", "note": "", "lat": -3.72, "lng": -53.74}, {"route": "Tucuruí", "city": "Placas", "branch": "380", "code": "3449", "manager": "Elson", "contact": "9398102-5462", "address": "", "note": "", "lat": -3.87, "lng": -54.22}, {"route": "Castelo dos Sonhos", "city": "Castelo dos Sonhos", "branch": "232", "code": "500", "manager": "Luiz", "contact": "6699655-4928", "address": "Padre Aurelio Ganzer", "note": "", "lat": -8.25, "lng": -55.09}, {"route": "Castelo dos Sonhos", "city": "Novo Progresso", "branch": "229", "code": "498", "manager": "Wiliam", "contact": "9398409-0096", "address": "", "note": "", "lat": -7.14, "lng": -55.38}, {"route": "Castelo dos Sonhos", "city": "Moraes de Almeida", "branch": "357", "code": "817", "manager": "Evaldo", "contact": "9399193-6985", "address": "", "note": "", "lat": -6.06, "lng": -55.42}, {"route": "Castelo dos Sonhos", "city": "Trairão", "branch": "353", "code": "503", "manager": "Rodrigo", "contact": "9399234-8164", "address": "", "note": "", "lat": -5.32, "lng": -55.94}, {"route": "Castelo dos Sonhos", "city": "Rurópolis", "branch": "249", "code": "501", "manager": "Ricardo", "contact": "9399170-6064", "address": "", "note": "", "lat": -4.1, "lng": -54.91}, {"route": "Itaituba", "city": "Itaituba", "branch": "231", "code": "33", "manager": "Valber", "contact": "9399139-5375", "address": "Justo Chermont", "note": "A planilha também registra “Lucas” nesta linha.", "lat": -4.27, "lng": -55.99}, {"route": "Itaituba", "city": "Itaituba", "branch": "230", "code": "28", "manager": "Anderson", "contact": "9399136-2648", "address": "Trans 110", "note": "", "lat": -4.27, "lng": -55.99}, {"route": "Itaituba", "city": "Itaituba", "branch": "254", "code": "29", "manager": "Cleber", "contact": "9399161-8408", "address": "Bruno Juares", "note": "", "lat": -4.27, "lng": -55.99}, {"route": "Itaituba", "city": "Itaituba", "branch": "346", "code": "27", "manager": "Alessandro", "contact": "9399180-3546", "address": "Trans 174", "note": "", "lat": -4.27, "lng": -55.99}, {"route": "Itaituba", "city": "Itaituba", "branch": "378", "code": "2984", "manager": "Francisca", "contact": "9399199-4280", "address": "Miritituba", "note": "", "lat": -4.27, "lng": -55.99}, {"route": "Rio", "city": "Monte Alegre", "branch": "372", "code": "2580", "manager": "Edson", "contact": "9399210-7977", "address": "", "note": "", "lat": -2.0, "lng": -54.07}, {"route": "Rio", "city": "Juruti", "branch": "371", "code": "2387", "manager": "Keila", "contact": "9399231-0092", "address": "", "note": "", "lat": -2.15, "lng": -56.09}, {"route": "Rio", "city": "Oriximiná", "branch": "369", "code": "2591", "manager": "Diego", "contact": "9398416-5867", "address": "", "note": "", "lat": -1.76, "lng": -55.86}, {"route": "Rio", "city": "Prainha", "branch": "", "code": "32113", "manager": "Lucas", "contact": "6899602-4001", "address": "", "note": "", "lat": -1.8, "lng": -53.48}, {"route": "Rio", "city": "Alenquer", "branch": "370", "code": "2340", "manager": "Jairo", "contact": "9398415-6609", "address": "", "note": "", "lat": -1.94, "lng": -54.74}, {"route": "Rio", "city": "Óbidos", "branch": "373", "code": "2392", "manager": "Rafael", "contact": "9399999-8207", "address": "", "note": "", "lat": -1.9, "lng": -55.52}, {"route": "Rio", "city": "Santarém", "branch": "244", "code": "10", "manager": "", "contact": "", "address": "Mararu", "note": "", "lat": -2.44, "lng": -54.71}, {"route": "Rio", "city": "Santarém", "branch": "243", "code": "219", "manager": "Magal", "contact": "", "address": "Mendonça", "note": "", "lat": -2.44, "lng": -54.71}], "special": [{"group": "Códigos gerais", "name": "TLG", "code": "31501", "detail": "Código registrado na planilha."}, {"group": "Códigos gerais", "name": "CFOP", "code": "6932", "detail": "Código registrado na planilha."}, {"group": "Referências adicionais", "name": "Jaciara", "code": "6841", "detail": "Registro adicional sem rota explicitada na planilha."}, {"group": "Referências adicionais", "name": "ADM de Bens", "code": "2574", "detail": "Registro adicional sem rota explicitada na planilha."}, {"group": "Rota Rio · Nova Alvorada", "name": "Assistência", "code": "63", "detail": "Final CNPJ: 27 · CIF"}, {"group": "Rota Rio · Nova Alvorada", "name": "Material de expediente", "code": "2391", "detail": "Final CNPJ: 26 · FOB"}, {"group": "Rota Rio · Nova Alvorada", "name": "Restante da carga branca", "code": "65", "detail": "Final CNPJ: 2 · Redespacho"}]};
+const records=DATA.records, special=DATA.special;
+const routes=["Todas",...new Set(records.map(x=>x.route))];
+let active="Todas";
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderStats(){
+ const cities=new Set(records.map(x=>x.city)).size, managers=new Set(records.map(x=>x.manager).filter(Boolean)).size;
+ const stats=[["Rotas",routes.length-1,"grupos de atendimento"],["Registros",records.length,"unidades e pontos"],["Cidades",cities,"localidades listadas"],["Gerentes",managers,"responsáveis identificados"]];
+ $("stats").innerHTML=stats.map(x=>`<div class="stat"><div class="stat-label">${x[0]}</div><div class="stat-value">${x[1]}</div><div class="stat-foot">${x[2]}</div></div>`).join("");
+}
+function renderTabs(){
+ $("routeTabs").innerHTML=routes.map(r=>`<button class="tab ${r===active?"active":""}" data-route="${esc(r)}">${esc(r)}</button>`).join("");
+ $("routeTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{active=b.dataset.route;renderTabs();renderRows();updateMapFilter();});
+}
+function renderManagers(){
+ const vals=[...new Set(records.map(x=>x.manager).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+ $("managerFilter").innerHTML='<option value="">Todos os gerentes</option>'+vals.map(v=>`<option>${esc(v)}</option>`).join("");
+}
+function renderRows(){
+ const q=$("search").value.trim().toLocaleLowerCase("pt-BR"), mgr=$("managerFilter").value, sort=$("sort").value;
+ let arr=records.filter(r=>(active==="Todas"||r.route===active)&&(!mgr||r.manager===mgr)&&(!q||Object.values(r).join(" ").toLocaleLowerCase("pt-BR").includes(q)));
+ arr.sort((a,b)=>String(a[sort]||"").localeCompare(String(b[sort]||""),"pt-BR",{numeric:true}));
+ $("resultCount").textContent=`${arr.length} de ${records.length} registros`;
+ $("rows").innerHTML=arr.length?arr.map(r=>`<tr><td class="city">${esc(r.city)}<div class="muted">${esc(r.route)}</div></td><td>${r.branch?`<span class="code">${esc(r.branch)}</span>`:"—"}</td><td><span class="code">${esc(r.code)}</span></td><td class="manager">${r.manager?esc(r.manager):"—"}</td><td>${r.contact?`${esc(r.contact)} <button class="copy" data-copy="${esc(r.contact)}">Copiar</button>`:"—"}</td><td>${r.address?esc(r.address):"—"}${r.note?`<div class="muted">${esc(r.note)}</div>`:""}</td></tr>`).join(""):'<tr><td colspan="6" class="empty">Nenhum registro encontrado com esses filtros.</td></tr>';
+ $("rows").querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);toast("Contato copiado.");}catch(e){toast("Não foi possível copiar automaticamente.");}});
+}
+function renderSpecials(){$("specials").innerHTML=special.map(s=>`<div class="special-card"><div class="special-group">${esc(s.group)}</div><div class="special-name">${esc(s.name)}</div><div class="special-code">${esc(s.code)}</div><div class="special-detail">${esc(s.detail)}</div></div>`).join("");}
+let toastTimer;function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1800);}
+$("search").addEventListener("input",renderRows);$("managerFilter").addEventListener("change",renderRows);$("sort").addEventListener("change",renderRows);
+$("exportBtn").onclick=()=>{
+ const cols=["route","city","branch","code","manager","contact","address","note"];
+ const lines=[cols.join(";"),...records.filter(r=>active==="Todas"||r.route===active).map(r=>cols.map(k=>'"'+String(r[k]||"").replace(/"/g,'""')+'"').join(";"))];
+ const blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="rotas-e-codigos.csv";a.click();URL.revokeObjectURL(url);
+};
+// Mapa Leaflet: inicialização, agrupamento por cidade e filtros por rota.
+let mapInstance=null, cityMarkers=[], selectedCity=null;
+const ROUTE_COLORS={"Tucuruí":"#3563eb","Castelo dos Sonhos":"#e18b25","Itaituba":"#159b79","Rio":"#8756d8"};
+function cityGroups(){
+ const filtered=records.filter(r=>active==="Todas"||r.route===active);
+ const groups=new Map();
+ filtered.forEach(r=>{
+  const key=`${r.city}|${r.lat}|${r.lng}`;
+  if(!groups.has(key))groups.set(key,{city:r.city,lat:Number(r.lat),lng:Number(r.lng),records:[]});
+  groups.get(key).records.push(r);
+ });
+ return [...groups.values()];
+}
+function showCity(group){
+ selectedCity=group.city;
+ $("placeTitle").textContent=group.city;
+ $("placeCount").textContent=`${group.records.length} ${group.records.length===1?"unidade":"unidades"}`;
+ $("placeDetails").innerHTML=group.records.map(r=>{
+  const color=ROUTE_COLORS[r.route]||"#64748b";
+  return `<article class="unit-card"><div class="unit-route" style="color:${color}">${esc(r.route)}</div><div class="unit-grid"><div class="unit-field"><small>Filial</small><strong>${r.branch?esc(r.branch):"—"}</strong></div><div class="unit-field"><small>Código</small><strong>${esc(r.code)||"—"}</strong></div><div class="unit-field"><small>Gerente</small><strong>${r.manager?esc(r.manager):"—"}</strong></div><div class="unit-field"><small>Contato</small><strong>${r.contact?esc(r.contact):"—"}</strong></div></div>${r.address?`<div class="unit-field" style="margin-top:9px"><small>Endereço / referência</small><strong>${esc(r.address)}</strong></div>`:""}${r.note?`<p class="muted" style="margin:8px 0 0">${esc(r.note)}</p>`:""}${r.contact?`<button class="copy" style="margin-top:8px" data-map-copy="${esc(r.contact)}">Copiar contato</button>`:""}</article>`;
+ }).join("");
+ $("placeDetails").querySelectorAll("[data-map-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.mapCopy);toast("Contato copiado.")}catch(e){toast("Não foi possível copiar automaticamente.")}});
+}
+function drawMapMarkers(){
+ if(!mapInstance)return;
+ cityMarkers.forEach(m=>mapInstance.removeLayer(m));cityMarkers=[];
+ const groups=cityGroups();
+ groups.forEach(g=>{
+  const routesHere=[...new Set(g.records.map(r=>r.route))];
+  const color=ROUTE_COLORS[routesHere[0]]||"#3563eb";
+  const marker=L.circleMarker([g.lat,g.lng],{radius:9,weight:3,color:"#ffffff",fillColor:color,fillOpacity:1});
+  marker.bindTooltip(`${g.city} · ${g.records.length} ${g.records.length===1?"unidade":"unidades"}`);
+  marker.on("click",()=>{showCity(g);mapInstance.panTo([g.lat,g.lng],{animate:true,duration:.45});});
+  marker.addTo(mapInstance);cityMarkers.push(marker);
+ });
+ if(groups.length){
+  const bounds=L.latLngBounds(groups.map(g=>[g.lat,g.lng]));
+  mapInstance.fitBounds(bounds,{padding:[35,35],maxZoom:8});
+  if(selectedCity){const found=groups.find(g=>g.city===selectedCity);if(found)showCity(found);}
+  else{$("placeTitle").textContent="Selecione uma cidade";$ ("placeCount").textContent="—";$ ("placeDetails").innerHTML="<p>Clique em um marcador no mapa para consultar as filiais, códigos, responsáveis e contatos.</p>";}
+ }
+}
+function updateMapFilter(){drawMapMarkers();}
+function initMap(){
+ const el=$("routeMap");
+ if(!el)return;
+ if(typeof L==="undefined"){
+  el.innerHTML='<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center;color:#64748b"><div><strong>Não foi possível carregar o mapa.</strong><br>Verifique sua conexão com a internet e atualize a página.</div></div>';
+  return;
+ }
+ mapInstance=L.map(el,{scrollWheelZoom:true}).setView([-3.5,-54.5],6);
+ // Camada principal: Esri World Street Map.
+ // Foi escolhida porque o OpenStreetMap retornou HTTP 403 ao abrir o HTML localmente.
+ // O serviço CARTO também foi removido por exigir chave de API neste ambiente.
+ const esriTiles=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{
+  minZoom:3,maxZoom:19,
+  attribution:'Tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> — Sources: Esri, HERE, Garmin, OpenStreetMap contributors',
+  crossOrigin:true
+ });
+ const esriTopo=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",{
+  minZoom:3,maxZoom:19,
+  attribution:'Tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> — Sources: Esri, HERE, Garmin, OpenStreetMap contributors',
+  crossOrigin:true
+ });
+ let tileErrorShown=false;
+ esriTiles.on("tileerror",()=>{
+  if(!tileErrorShown){
+   tileErrorShown=true;
+   toast("O servidor de mapas não respondeu. Verifique a conexão e tente a camada alternativa.");
+  }
+ });
+ esriTiles.addTo(mapInstance);
+ // Alternativa cartográfica também hospedada pela Esri; nenhum token ou API key é necessário.
+ L.control.layers({"Mapa de ruas":esriTiles,"Mapa topográfico":esriTopo},null,{position:"topright",collapsed:true}).addTo(mapInstance);
+ $("zoomAll").onclick=()=>{selectedCity=null;drawMapMarkers();};
+ drawMapMarkers();
+ setTimeout(()=>mapInstance.invalidateSize(),250);
+}
+renderStats();renderTabs();renderManagers();renderRows();renderSpecials();initMap();
+</script>
+<script>
+// Instalação PWA: disponível em hospedagem HTTPS (GitHub Pages) ou localhost.
+(function(){
+ const installButton=document.getElementById('installApp');
+ let installPrompt=null;
+ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+ const isStandalone=window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+ if(isStandalone){ installButton.hidden=true; return; }
+ if(isIOS){
+   installButton.hidden=false;
+   installButton.textContent='Adicionar à tela inicial';
+   installButton.addEventListener('click',()=>toast('No Safari: toque em Compartilhar e depois em “Adicionar à Tela de Início”.'));
+ } else {
+   window.addEventListener('beforeinstallprompt',(event)=>{
+     event.preventDefault(); installPrompt=event; installButton.hidden=false;
+   });
+   installButton.addEventListener('click',async()=>{
+     if(!installPrompt){toast('Abra este painel pelo Chrome ou Edge usando o link HTTPS do GitHub Pages.');return;}
+     installPrompt.prompt();
+     const choice=await installPrompt.userChoice;
+     if(choice && choice.outcome==='accepted') toast('Aplicativo instalado com sucesso!');
+     installPrompt=null; installButton.hidden=true;
+   });
+   window.addEventListener('appinstalled',()=>{installButton.hidden=true;toast('Rotas & Códigos instalado!');});
+ }
+ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+ }
+})();
+</script>
+</body></html>

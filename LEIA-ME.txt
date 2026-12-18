@@ -1,0 +1,25 @@
+ROTAS & CÓDIGOS — PACOTE PWA
+
+ARQUIVOS
+- index.html: dashboard completo, com interface adaptável e botão de instalação.
+- manifest.webmanifest: identidade e configurações do aplicativo.
+- service-worker.js: cache dos arquivos principais para reabrir o painel sem conexão.
+- icons/: ícones de instalação.
+
+PUBLICAÇÃO NO GITHUB PAGES
+1. Extraia todos os arquivos deste pacote.
+2. No repositório modernastm93-ops/relatorio-servicos, substitua o index.html pelo index.html deste pacote.
+3. Envie também manifest.webmanifest, service-worker.js e a pasta icons inteira para a raiz do repositório.
+4. Faça commit e push para a branch main.
+5. Aguarde o GitHub Pages publicar e abra o endereço HTTPS do site.
+
+INSTALAÇÃO
+- Android: abra o endereço HTTPS no Chrome e toque em “Instalar app” (ou menu > Instalar app).
+- iPhone: abra o endereço HTTPS no Safari, toque em Compartilhar > Adicionar à Tela de Início.
+- Computador: Chrome/Edge podem mostrar o botão “Instalar app”.
+
+IMPORTANTE
+- Não é um APK/EXE: é um PWA instalado pelo navegador.
+- A instalação exige HTTPS. GitHub Pages fornece HTTPS automaticamente.
+- O painel e os arquivos principais ficam em cache; o mapa e suas imagens cartográficas, assim como a biblioteca Leaflet carregada por CDN, ainda precisam de internet na primeira carga e para atualizar os mapas.
+- O service worker não armazena tiles do mapa, para evitar cache excessivo e respeitar as políticas do provedor cartográfico.
