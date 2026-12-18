@@ -2,14 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#315efb">
-<meta name="description" content="Painel operacional de rotas, filiais, cidades e contatos.">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Rotas & Códigos">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="theme-color" content="#f6f8fb">
 <title>Dashboard de Rotas e Códigos</title>
 <style>
 :root{--bg:#f5f7fb;--surface:#fff;--ink:#172033;--muted:#778196;--line:#e8edf4;--blue:#315efb;--blue-soft:#edf2ff;--teal:#0f9f8f;--shadow:0 10px 32px rgba(29,48,84,.06);--radius:18px}
@@ -35,12 +28,15 @@ button,input,select{font:inherit}button{cursor:pointer}
 .map-panel{padding:20px;margin-bottom:18px}.map-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}.map-head h3{font-size:16px;margin:4px 0}.map-legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}.legend-item{display:flex;align-items:center;gap:6px;color:#68758c;font-size:10px;font-weight:700}.legend-dot{width:9px;height:9px;border-radius:50%}.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:12px}#routeMap{height:510px;min-height:380px;border-radius:14px;overflow:hidden;background:#e9eef5;border:1px solid var(--line);z-index:1}.map-side{border:1px solid var(--line);border-radius:14px;padding:17px;background:#fbfcff;display:flex;flex-direction:column;min-height:380px}.side-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.side-kicker{font-size:9px;letter-spacing:.12em;font-weight:800;color:#8793a8}.side-top h3{font-size:20px;letter-spacing:-.04em;margin:6px 0 0}.place-count{background:#edf2ff;color:var(--blue);font-weight:800;font-size:11px;padding:5px 8px;border-radius:8px}.place-details{margin-top:15px;overflow:auto;max-height:370px}.place-details>p{color:#8490a4;font-size:12px;line-height:1.65}.unit-card{border:1px solid var(--line);background:white;border-radius:11px;padding:11px;margin-bottom:8px}.unit-route{font-size:9px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:7px}.unit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.unit-field small{display:block;color:#9aa4b5;font-size:9px;text-transform:uppercase;letter-spacing:.06em}.unit-field strong{display:block;font-size:12px;color:#34415a;margin-top:2px;overflow-wrap:anywhere}.unit-card .copy{padding:3px 5px}.side-btn{margin-top:auto;width:100%}.map-foot{display:flex;justify-content:space-between;gap:10px;color:#98a2b2;font-size:10px;margin-top:11px}.leaflet-container{font:inherit}.leaflet-popup-content-wrapper{border-radius:12px;box-shadow:0 8px 30px #1b2d4b20}.leaflet-popup-content{margin:12px 14px;font-size:12px}.map-pin{width:17px;height:17px;border:3px solid #fff;border-radius:50%;box-shadow:0 2px 9px #18294c55}.leaflet-control-zoom a{color:#26344d!important}.map-cluster-label{font-size:10px;font-weight:800;color:#fff;text-align:center;line-height:28px}
 
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.map-layout{grid-template-columns:1fr}.map-side{min-height:240px}.place-details{max-height:220px}#routeMap{height:440px}}
-@media(max-width:600px){.header-actions{flex-wrap:wrap;justify-content:flex-end}.header-actions .btn{padding:9px 10px}.app{padding:18px 13px 30px}.header{align-items:flex-start}.header-actions .btn:not(.primary){display:none}.brand h1{font-size:17px}.intro{display:block}.intro h2{font-size:24px}.stats{gap:9px}.stat{padding:14px}.stat-value{font-size:25px}.filters{grid-template-columns:1fr 1fr}.filters .field:first-child{grid-column:span 2}.route-panel,.special-panel,.notes-panel,.map-panel{padding:14px}.map-head{display:block}.map-legend{justify-content:flex-start;margin-top:12px}.map-foot{display:block}.map-foot span{display:block;margin-top:4px}.panel-head{align-items:flex-start}.special-grid{grid-template-columns:1fr}.footer{display:block}.footer span{display:block;margin-top:5px}}
+@media(max-width:600px){.app{padding:18px 13px 30px}.header{align-items:flex-start}.header-actions .btn:not(.primary){display:none}.brand h1{font-size:17px}.intro{display:block}.intro h2{font-size:24px}.stats{gap:9px}.stat{padding:14px}.stat-value{font-size:25px}.filters{grid-template-columns:1fr 1fr}.filters .field:first-child{grid-column:span 2}.route-panel,.special-panel,.notes-panel,.map-panel{padding:14px}.map-head{display:block}.map-legend{justify-content:flex-start;margin-top:12px}.map-foot{display:block}.map-foot span{display:block;margin-top:4px}.panel-head{align-items:flex-start}.special-grid{grid-template-columns:1fr}.footer{display:block}.footer span{display:block;margin-top:5px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{body{background:white}.app{max-width:none;padding:0}.header-actions,.filters,.route-tabs,.copy{display:none!important}.panel,.stat{box-shadow:none;break-inside:avoid}.table-wrap{overflow:visible}table{min-width:0}td,th{padding:7px}.lower{grid-template-columns:1fr 1fr}}
+
+.logistics-panel{padding:20px;margin:0 0 18px}.logistics-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}.logistics-controls select,.logistics-controls input{height:42px;border:1px solid var(--line);border-radius:11px;padding:0 12px;background:#fbfcfe;min-width:220px}.free-route-editor{display:none;background:#f8faff;border:1px solid var(--line);border-radius:13px;padding:14px;margin:12px 0}.free-route-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:12px}.free-route-editor label{display:block;font-size:11px;font-weight:750;color:#667188;margin-bottom:6px}.free-route-editor input,.free-route-editor textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:white;color:var(--ink);font:inherit}.free-route-editor textarea{min-height:110px;resize:vertical}.free-route-help{font-size:10px;color:#8994a6;margin-top:7px}.free-city-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:220px;overflow:auto;padding:8px;background:#fff;border:1px solid var(--line);border-radius:10px}.free-city-option{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #edf0f6;border-radius:8px;font-size:12px;color:#34415a;cursor:pointer}.free-city-option input{width:16px;height:16px;min-width:16px}.free-route-order{margin-top:12px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:10px}.free-route-order-head{display:flex;justify-content:space-between;color:#667188;font-size:11px;margin-bottom:7px}.free-route-order ol{margin:0;padding-left:24px}.free-route-order li{padding:5px 0;color:#34415a;font-size:12px}.free-stop-actions{display:inline-flex;gap:4px;margin-left:8px}.free-stop-actions button{border:1px solid var(--line);background:#f8faff;border-radius:5px;padding:2px 7px;color:#315efb}.free-empty{color:#8994a6!important}.free-route-editor select{width:100%;height:42px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:#fff;color:var(--ink)}@media(max-width:600px){.free-route-grid{grid-template-columns:1fr}.free-city-choices{grid-template-columns:1fr}}.logistics-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.logistics-kpi{background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:14px}.logistics-kpi small{display:block;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.logistics-kpi strong{display:block;font-size:23px;letter-spacing:-.04em;margin-top:5px}.logistics-status{font-size:12px;color:var(--muted);margin:10px 0}.logistics-legs{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:auto}.logistics-legs table{min-width:500px}.logistics-legs td,.logistics-legs th{padding:10px 12px}.logistics-note{font-size:10px;color:#98a2b2;margin-top:10px;line-height:1.5}
+@media(max-width:600px){.logistics-panel{padding:14px}.logistics-summary{grid-template-columns:1fr 1fr}.logistics-kpi:last-child{grid-column:span 2}}
 </style></head>
 <body><div class="app">
-<header class="header reveal"><div class="brand"><div class="logo">R</div><div><h1>Rotas & Códigos</h1><p>Painel operacional · Pará</p></div></div><div class="header-actions"><button class="btn primary" id="installApp" hidden>Instalar app</button><button class="btn" id="exportBtn">Exportar CSV</button><button class="btn primary" onclick="window.print()">Imprimir painel</button></div></header>
+<header class="header reveal"><div class="brand"><div class="logo">R</div><div><h1>Rotas & Códigos</h1><p>Painel operacional · Pará</p></div></div><div class="header-actions"><button class="btn" id="exportBtn">Exportar CSV</button><button class="btn primary" onclick="window.print()">Imprimir painel</button></div></header>
 <section class="intro reveal"><div><div class="eyebrow">Visão geral</div><h2>Central de rotas e filiais</h2><p>Consulte cidades, códigos, filiais, responsáveis e contatos em um só lugar.</p></div></section>
 <section class="panel map-panel reveal">
  <div class="map-head"><div><div class="eyebrow">Visão geográfica</div><h3 class="panel-title">Mapa de atendimento</h3><div class="panel-sub">Explore as localidades e selecione um marcador para consultar as unidades.</div></div><div class="map-legend" id="mapLegend"></div></div>
@@ -48,6 +44,24 @@ button,input,select{font:inherit}button{cursor:pointer}
  <div class="map-foot"><span>● Pontos posicionados aproximadamente no centro das localidades, não nos endereços das filiais.</span><span>Mapa © OpenStreetMap</span></div>
 </section>
 
+
+<section class="panel logistics-panel reveal">
+ <div class="eyebrow">Planejamento de transporte</div><h3 class="panel-title" style="margin-top:5px">Distâncias e tempo por rota</h3>
+ <div class="panel-sub">Matriz da transportadora: Santarém · PA. O cálculo considera percurso rodoviário e a ordem das cidades cadastradas na planilha.</div>
+ <div class="logistics-controls"><select id="routeMode"><option value="preset">Rotas cadastradas</option><option value="free">Definir rota livre</option></select><select id="logisticsRoute"></select><button class="btn primary" id="calculateRoute">Calcular distância e tempo</button></div>
+ <div class="free-route-editor" id="freeRouteEditor">
+  <div class="free-route-grid">
+   <div><label for="freeOrigin">Ponto de partida</label><select id="freeOrigin"></select></div>
+   <div><label>Selecione os destinos / paradas</label><div id="freeCityChoices" class="free-city-choices"></div></div>
+  </div>
+  <div class="free-route-order"><div class="free-route-order-head"><strong>Ordem do roteiro</strong><span id="freeSelectedCount">0 selecionadas</span></div><ol id="freeSelectedStops"><li class="free-empty">Selecione as localidades ao lado.</li></ol></div>
+  <div class="free-route-help">As opções vêm das localidades cadastradas na planilha. A ordem é definida pela seleção; use as setas para reorganizar. A origem não pode ser repetida como parada. Máximo de 25 paradas.</div>
+ </div>
+ <div class="logistics-summary"><div class="logistics-kpi"><small>Distância total</small><strong id="routeKm">—</strong></div><div class="logistics-kpi"><small>Tempo estimado dirigindo</small><strong id="routeTime">—</strong></div><div class="logistics-kpi"><small>Paradas</small><strong id="routeStops">—</strong></div></div>
+ <div class="logistics-status" id="routeStatus">Escolha uma rota e clique em calcular. É necessária conexão com a internet.</div>
+ <div class="logistics-legs" id="routeLegs" style="display:none"></div>
+ <div class="logistics-note">Estimativas de roteamento rodoviário via serviço OSRM público. Não incluem paradas, trânsito, condições de estrada, balsas, restrições de veículos ou desvios operacionais. A sequência segue a ordem dos registros da planilha e deve ser validada pela transportadora antes do uso operacional.</div>
+</section>
 <section class="stats reveal" id="stats"></section>
 <section class="panel route-panel reveal">
  <div class="panel-head"><div><h3 class="panel-title">Unidades por rota</h3><div class="panel-sub">Selecione uma rota para filtrar os registros</div></div><div class="panel-sub" id="resultCount"></div></div>
@@ -160,63 +174,119 @@ function initMap(){
   return;
  }
  mapInstance=L.map(el,{scrollWheelZoom:true}).setView([-3.5,-54.5],6);
- // Camada principal: Esri World Street Map.
- // Foi escolhida porque o OpenStreetMap retornou HTTP 403 ao abrir o HTML localmente.
- // O serviço CARTO também foi removido por exigir chave de API neste ambiente.
- const esriTiles=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{
-  minZoom:3,maxZoom:19,
-  attribution:'Tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> — Sources: Esri, HERE, Garmin, OpenStreetMap contributors',
-  crossOrigin:true
+ // Camada principal sem chave de API: Esri World Street Map.
+ // Segunda opção: Esri World Topographic. O CARTO foi removido porque pode exibir
+ // a marca d'água "API KEY REQUIRED" em algumas condições de acesso.
+ const esriStreet=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{
+  maxZoom:19,
+  attribution:'Tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> — Sources: HERE, Garmin, OpenStreetMap contributors'
  });
  const esriTopo=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",{
-  minZoom:3,maxZoom:19,
-  attribution:'Tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> — Sources: Esri, HERE, Garmin, OpenStreetMap contributors',
-  crossOrigin:true
+  maxZoom:19,
+  attribution:'Tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> — Sources: HERE, Garmin, OpenStreetMap contributors'
  });
- let tileErrorShown=false;
- esriTiles.on("tileerror",()=>{
-  if(!tileErrorShown){
-   tileErrorShown=true;
-   toast("O servidor de mapas não respondeu. Verifique a conexão e tente a camada alternativa.");
-  }
+ let fallbackStarted=false;
+ esriStreet.on("tileerror",()=>{
+  if(!fallbackStarted){fallbackStarted=true;mapInstance.removeLayer(esriStreet);esriTopo.addTo(mapInstance);toast("Alternando para o mapa topográfico…");}
  });
- esriTiles.addTo(mapInstance);
- // Alternativa cartográfica também hospedada pela Esri; nenhum token ou API key é necessário.
- L.control.layers({"Mapa de ruas":esriTiles,"Mapa topográfico":esriTopo},null,{position:"topright",collapsed:true}).addTo(mapInstance);
+ esriStreet.addTo(mapInstance);
+ // Controle manual para alternar entre mapa de ruas e mapa topográfico.
+ L.control.layers({"Mapa de ruas":esriStreet,"Mapa topográfico":esriTopo},null,{position:"topright",collapsed:true}).addTo(mapInstance);
  $("zoomAll").onclick=()=>{selectedCity=null;drawMapMarkers();};
  drawMapMarkers();
  setTimeout(()=>mapInstance.invalidateSize(),250);
 }
-renderStats();renderTabs();renderManagers();renderRows();renderSpecials();initMap();
-</script>
-<script>
-// Instalação PWA: disponível em hospedagem HTTPS (GitHub Pages) ou localhost.
-(function(){
- const installButton=document.getElementById('installApp');
- let installPrompt=null;
- const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
- const isStandalone=window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
- if(isStandalone){ installButton.hidden=true; return; }
- if(isIOS){
-   installButton.hidden=false;
-   installButton.textContent='Adicionar à tela inicial';
-   installButton.addEventListener('click',()=>toast('No Safari: toque em Compartilhar e depois em “Adicionar à Tela de Início”.'));
- } else {
-   window.addEventListener('beforeinstallprompt',(event)=>{
-     event.preventDefault(); installPrompt=event; installButton.hidden=false;
-   });
-   installButton.addEventListener('click',async()=>{
-     if(!installPrompt){toast('Abra este painel pelo Chrome ou Edge usando o link HTTPS do GitHub Pages.');return;}
-     installPrompt.prompt();
-     const choice=await installPrompt.userChoice;
-     if(choice && choice.outcome==='accepted') toast('Aplicativo instalado com sucesso!');
-     installPrompt=null; installButton.hidden=true;
-   });
-   window.addEventListener('appinstalled',()=>{installButton.hidden=true;toast('Rotas & Códigos instalado!');});
+
+// Planejador rodoviário: rotas cadastradas ou roteiro livre definido pelo usuário.
+const DEPOT={name:"Matriz · Santarém",lat:-2.4385,lng:-54.6996};
+let logisticsLine=null;
+let freeSelectedCities=[];
+function getAvailableCities(){
+ return [...new Set(records.map(r=>r.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+}
+function renderFreeCityChoices(){
+ const origin=$("freeOrigin").value;
+ const cities=getAvailableCities().filter(c=>c!==origin);
+ $("freeCityChoices").innerHTML=cities.map(city=>`<label class="free-city-option"><input type="checkbox" value="${esc(city)}" ${freeSelectedCities.includes(city)?"checked":""}><span>${esc(city)}</span></label>`).join("");
+ $("freeCityChoices").querySelectorAll("input").forEach(input=>input.onchange=()=>{
+  const city=input.value;
+  if(input.checked){if(freeSelectedCities.length>=25){input.checked=false;toast("Limite de 25 paradas.");return;}if(!freeSelectedCities.includes(city))freeSelectedCities.push(city);}
+  else freeSelectedCities=freeSelectedCities.filter(x=>x!==city);
+  renderFreeSelectedStops();
+ });
+}
+function renderFreeSelectedStops(){
+ $("freeSelectedCount").textContent=`${freeSelectedCities.length} selecionada${freeSelectedCities.length===1?"":"s"}`;
+ $("freeSelectedStops").innerHTML=freeSelectedCities.length?freeSelectedCities.map((city,i)=>`<li>${esc(city)} <span class="free-stop-actions"><button type="button" data-up="${i}" title="Mover para cima" ${i===0?"disabled":""}>↑</button><button type="button" data-down="${i}" title="Mover para baixo" ${i===freeSelectedCities.length-1?"disabled":""}>↓</button><button type="button" data-remove="${i}" title="Remover">×</button></span></li>`).join(""):'<li class="free-empty">Selecione as localidades ao lado.</li>';
+ $("freeSelectedStops").querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>moveFreeStop(Number(b.dataset.up),-1));
+ $("freeSelectedStops").querySelectorAll("[data-down]").forEach(b=>b.onclick=()=>moveFreeStop(Number(b.dataset.down),1));
+ $("freeSelectedStops").querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{freeSelectedCities.splice(Number(b.dataset.remove),1);renderFreeCityChoices();renderFreeSelectedStops();});
+}
+function moveFreeStop(index,delta){const target=index+delta;if(target<0||target>=freeSelectedCities.length)return;[freeSelectedCities[index],freeSelectedCities[target]]=[freeSelectedCities[target],freeSelectedCities[index]];renderFreeSelectedStops();}
+function initLogistics(){
+ const sel=$("logisticsRoute");
+ sel.innerHTML=routes.filter(r=>r!=="Todas").map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join("");
+ $("freeOrigin").innerHTML=getAvailableCities().map(city=>`<option value="${esc(city)}" ${city==="Santarém"?"selected":""}>${esc(city)}</option>`).join("");
+ $("freeOrigin").onchange=()=>{freeSelectedCities=freeSelectedCities.filter(c=>c!==$("freeOrigin").value);renderFreeCityChoices();renderFreeSelectedStops();};
+ renderFreeCityChoices();renderFreeSelectedStops();
+ $("calculateRoute").onclick=calculateLogisticsRoute;
+ $("routeMode").onchange=()=>{
+  const free=$("routeMode").value==="free";
+  $("freeRouteEditor").style.display=free?"block":"none";
+  sel.style.display=free?"none":"inline-block";
+  $("routeStatus").textContent=free?"Selecione a origem e as localidades desejadas.":"Escolha uma rota e clique em calcular. É necessária conexão com a internet.";
+  resetLogisticsResults();
+ };
+}
+function resetLogisticsResults(){ $("routeKm").textContent="—";$("routeTime").textContent="—";$("routeStops").textContent="—";$("routeLegs").style.display="none"; }
+function formatDuration(seconds){const h=Math.floor(seconds/3600),m=Math.round((seconds%3600)/60);return h?`${h}h ${m}min`:`${m} min`;}
+async function geocodePlace(query){
+ const url=`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&country=Brazil&accept-language=pt-BR&q=${encodeURIComponent(query)}`;
+ const response=await fetch(url,{headers:{"Accept":"application/json"}});
+ if(!response.ok)throw new Error(`Pesquisa de localidade indisponível (${response.status}).`);
+ const data=await response.json();
+ if(!data.length)throw new Error(`Localidade não encontrada: ${query}`);
+ return {name:query,lat:Number(data[0].lat),lng:Number(data[0].lon)};
+}
+async function calculateLogisticsRoute(){
+ const free=$("routeMode").value==="free";
+ let points=[];
+ if(free){
+  const originText=$("freeOrigin").value;
+  const stopTexts=[...freeSelectedCities];
+  if(!originText||!stopTexts.length){$("routeStatus").textContent="Selecione o ponto de partida e pelo menos uma localidade.";return;}
+  $("calculateRoute").disabled=true;$("routeStatus").textContent="Localizando origem e paradas selecionadas…";resetLogisticsResults();
+  try{
+   points.push(await geocodePlace(`${originText}, Pará, Brasil`));
+   for(const stop of stopTexts)points.push(await geocodePlace(`${stop}, Pará, Brasil`));
+  }catch(err){$("routeStatus").textContent=`Não foi possível localizar um dos pontos: ${err.message}`;$("calculateRoute").disabled=false;return;}
+ }else{
+  const route=$("logisticsRoute").value;
+  const seen=new Set(["santarém"]);const stops=[];
+  records.filter(r=>r.route===route).forEach(r=>{
+   const key=r.city.trim().toLocaleLowerCase("pt-BR");
+   if(key!=="santarém"&&!seen.has(key)&&Number.isFinite(Number(r.lat))&&Number.isFinite(Number(r.lng))){seen.add(key);stops.push({name:r.city,lat:Number(r.lat),lng:Number(r.lng)});}
+  });
+  if(!stops.length){$("routeStatus").textContent="Não há paradas suficientes para calcular esta rota.";return;}
+  points=[DEPOT,...stops];
  }
- if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
- }
-})();
-</script>
-</body></html>
+ $("calculateRoute").disabled=true;$("routeStatus").textContent="Consultando percurso rodoviário…";$("routeLegs").style.display="none";
+ try{
+  const coords=points.map(p=>`${p.lng},${p.lat}`).join(";");
+  const url=`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson&steps=false`;
+  const response=await fetch(url);if(!response.ok)throw new Error(`Serviço de rotas respondeu ${response.status}`);
+  const data=await response.json();if(data.code!=="Ok"||!data.routes?.length)throw new Error("Não foi possível encontrar um percurso rodoviário para esta sequência.");
+  const routeData=data.routes[0];
+  $("routeKm").textContent=(routeData.distance/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})+" km";
+  $("routeTime").textContent=formatDuration(routeData.duration);$("routeStops").textContent=String(points.length-1);
+  $("routeStatus").textContent=`Percurso calculado: ${points.map(x=>x.name).join(" → ")}.`;
+  const legs=routeData.legs||[];
+  $("routeLegs").innerHTML='<table><thead><tr><th>Trecho</th><th>Distância</th><th>Tempo</th></tr></thead><tbody>'+legs.map((leg,i)=>`<tr><td>${esc(points[i].name)} → ${esc(points[i+1].name)}</td><td>${(leg.distance/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})} km</td><td>${formatDuration(leg.duration)}</td></tr>`).join("")+'</tbody></table>';
+  $("routeLegs").style.display="block";
+  if(mapInstance&&typeof L!=="undefined"){if(logisticsLine)mapInstance.removeLayer(logisticsLine);logisticsLine=L.geoJSON(routeData.geometry,{style:{color:"#315efb",weight:5,opacity:.9}}).addTo(mapInstance);mapInstance.fitBounds(logisticsLine.getBounds(),{padding:[35,35]});}
+ }catch(err){$("routeStatus").textContent=`Falha no cálculo: ${err.message}. Confira a conexão e tente novamente.`;$("routeKm").textContent="—";$("routeTime").textContent="—";$("routeStops").textContent=String(points.length-1);}
+ finally{$("calculateRoute").disabled=false;}
+}
+
+renderStats();renderTabs();renderManagers();renderRows();renderSpecials();initMap();initLogistics();
+</script></body></html>
