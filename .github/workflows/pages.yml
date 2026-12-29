@@ -1,4 +1,4 @@
-name: Publicar relatório no GitHub Pages
+name: Publicar relatório e Rotas & Códigos no GitHub Pages
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
     paths:
       - "site-bundle.zip"
       - "index.html"
+      - "rotas/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -28,12 +29,13 @@ jobs:
       - name: Preparar GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Extrair relatório e mídias
+      - name: Preparar relatório e aplicativo de rotas
         run: |
           mkdir -p site
           unzip -q site-bundle.zip -d extracted
           cp -R extracted/site_publicacao/. site/
           cp index.html site/index.html
+          cp -R rotas site/rotas
 
       - name: Enviar arquivos para publicação
         uses: actions/upload-pages-artifact@v3
